@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARDEWA Sanger Silver Mine - Complete Proposal (Ag $77/oz)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #e8e8e8; line-height: 1.6; }
+        header { background: #0a0a0a; padding: 20px 60px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1a1a1a; position: fixed; width: 100%; top: 0; z-index: 1000; }
+        .logo { font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #00d084; }
+        .header-right { display: flex; gap: 40px; align-items: center; font-size: 12px; color: #999; }
+        .hero { min-height: 100vh; background: linear-gradient(135deg, #0a0a0a 0%, #0f1515 100%); padding: 120px 60px 80px; margin-top: 60px; display: flex; flex-direction: column; justify-content: center; }
+        .breadcrumb { font-size: 11px; letter-spacing: 1px; color: #00d084; text-transform: uppercase; margin-bottom: 40px; }
+        h1 { font-size: 72px; font-weight: 700; line-height: 1.2; margin-bottom: 30px; text-transform: uppercase; letter-spacing: -1px; }
+        h2 { font-size: 52px; font-weight: 700; line-height: 1.2; text-transform: uppercase; margin-bottom: 30px; }
+        h3 { font-size: 24px; font-weight: 600; margin-bottom: 20px; color: #fff; }
+        h4 { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 10px; }
+        .highlight { color: #00d084; }
+        .subtitle { font-size: 16px; color: #999; max-width: 700px; margin-bottom: 50px; line-height: 1.8; }
+        .key-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 60px; }
+        .metric { padding: 30px; background: rgba(0, 208, 132, 0.03); border: 1px solid #1a1a1a; border-left: 3px solid #00d084; }
+        .metric-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #666; margin-bottom: 8px; }
+        .metric-value { font-size: 32px; font-weight: 700; color: #00d084; margin-bottom: 6px; }
+        .metric-description { font-size: 12px; color: #999; }
+        section { padding: 100px 60px; border-bottom: 1px solid #1a1a1a; }
+        section.light { background: rgba(0, 208, 132, 0.02); }
+        .section-header { margin-bottom: 60px; }
+        .section-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #00d084; margin-bottom: 20px; }
+        .section-description { font-size: 15px; color: #999; max-width: 900px; line-height: 1.8; margin-bottom: 40px; }
+        .content-block { margin-bottom: 50px; }
+        .block-text { font-size: 14px; color: #aaa; line-height: 1.9; margin-bottom: 20px; }
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-bottom: 60px; align-items: start; }
+        .column-right { background: rgba(0, 208, 132, 0.05); padding: 40px; border: 1px solid #1a1a1a; }
+        .info-box { background: rgba(0, 208, 132, 0.08); padding: 30px; border-left: 4px solid #00d084; margin: 30px 0; }
+        .info-box-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #00d084; margin-bottom: 10px; }
+        .info-box-value { font-size: 28px; font-weight: 700; color: #00d084; margin-bottom: 8px; }
+        .info-box-text { font-size: 13px; color: #999; }
+        .comparison-table { width: 100%; margin-top: 40px; border-collapse: collapse; }
+        .comparison-table thead { background: rgba(0, 208, 132, 0.1); border-top: 1px solid #1a1a1a; border-bottom: 2px solid #00d084; }
+        .comparison-table th { padding: 20px; text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #00d084; font-weight: 600; }
+        .comparison-table td { padding: 20px; font-size: 14px; color: #aaa; border-bottom: 1px solid #1a1a1a; }
+        .comparison-table tbody tr:hover { background: rgba(0, 208, 132, 0.02); }
+        .timeline { margin-top: 50px; }
+        .timeline-item { display: grid; grid-template-columns: 150px 1fr; gap: 40px; margin-bottom: 50px; padding-bottom: 50px; border-bottom: 1px solid #1a1a1a; }
+        .timeline-item:last-child { border-bottom: none; }
+        .timeline-label { font-size: 14px; font-weight: 600; color: #00d084; }
+        .timeline-content p { font-size: 14px; color: #999; line-height: 1.8; }
+        .tranche-card { background: rgba(0, 208, 132, 0.05); border: 1px solid #1a1a1a; padding: 40px; margin-bottom: 30px; }
+        .tranche-header { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px; margin-bottom: 30px; border-bottom: 1px solid #1a1a1a; padding-bottom: 30px; }
+        .tranche-stat { font-size: 13px; }
+        .tranche-stat-label { font-size: 10px; text-transform: uppercase; color: #666; margin-bottom: 5px; }
+        .tranche-stat-value { font-size: 22px; font-weight: 700; color: #00d084; }
+        .tranche-details { font-size: 14px; color: #999; line-height: 1.8; }
+        .tranche-details p { margin-bottom: 15px; }
+        .risk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; margin-top: 40px; }
+        .risk-item { padding: 30px; background: rgba(0, 208, 132, 0.03); border: 1px solid #1a1a1a; }
+        .risk-title { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 15px; }
+        .risk-description { font-size: 13px; color: #999; line-height: 1.8; }
+        .cta-section { background: rgba(0, 208, 132, 0.1); padding: 80px 60px; text-align: center; }
+        .cta-title { font-size: 44px; font-weight: 700; margin-bottom: 30px; text-transform: uppercase; }
+        .cta-text { font-size: 15px; color: #999; max-width: 700px; margin: 0 auto 40px; line-height: 1.8; }
+        .button { display: inline-block; padding: 16px 40px; background: #00d084; color: #000; text-decoration: none; font-weight: 600; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s ease; border: none; cursor: pointer; }
+        .button:hover { background: #00e899; transform: translateY(-2px); }
+        footer { background: #000; padding: 50px 60px; border-top: 1px solid #1a1a1a; font-size: 12px; color: #666; }
+        .footer-content { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 40px; }
+        .footer-section h4 { color: #999; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; }
+        .footer-section p { line-height: 1.8; margin-bottom: 10px; }
+        .footer-bottom { border-top: 1px solid #1a1a1a; padding-top: 30px; text-align: center; }
+        .footnote { font-size: 13px; color: #999; margin-top: 20px; }
+        @media (max-width: 1024px) {
+            .two-column, .key-metrics, .risk-grid, .footer-content, .tranche-header { grid-template-columns: 1fr; }
+            h1 { font-size: 48px; }
+            h2 { font-size: 36px; }
+            section { padding: 60px 30px; }
+            header { padding: 20px 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">ARDEWA</div>
+    <div class="header-right">
+        <span>COMMERCIAL PROPOSAL V2.0</span>
+        <span>|</span>
+        <span>CONFIDENTIAL</span>
+        <span>|</span>
+        <span>2026</span>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="breadcrumb">BASKET 01 / MINING / USA</div>
+    <h1>SANGER SILVER MINE<br><span class="highlight">TOKENIZATION MODEL</span></h1>
+    <p class="subtitle">Prepared for Víctor Palacios, Inspiration Resources Corporation. Institutional tokenization of Sanger Silver Mine (Esmeralda County, Nevada) using ARDEWA double-vehicle structure. Multi-tranche capital strategy. Retain control. Build enterprise value.</p>
+    <div class="key-metrics">
+        <div class="metric">
+            <div class="metric-label">Mineral Confirmed</div>
+            <div class="metric-value">136.2K T</div>
+            <div class="metric-description">@ 14 oz/T Ag = 1.906M oz confirmed 1986</div>
+        </div>
+        <div class="metric">
+            <div class="metric-label">Initial NAV</div>
+            <div class="metric-value">USD 40.9M</div>
+            <div class="metric-description">Conservative, pre-core validation</div>
+        </div>
+        <div class="metric">
+            <div class="metric-label">Total Capital</div>
+            <div class="metric-value">USD 159.6M</div>
+            <div class="metric-description">3 tranches, 18-24 months, single token</div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="section-header">
+        <div class="section-label">00 / CURRENT SITUATION</div>
+        <h2>What Inspiration Has Today</h2>
+    </div>
+    <p class="section-description">Inspiration Resources owns 14 unpatented mining claims in Nevada's Red Mountain District, free and clear of liens or third-party obligations. The Sanger Silver Mine represents a well-documented mineral reserve of 136,200 tonnes at 14.0 ounces per tonne of silver, based on engineering work conducted between 1983-1986. The property includes operating infrastructure: a 600-foot decline and accessible underground galleries. Approximately 1,300 tonnes of ore were shipped to mill for treatment, confirming the geological model and recovery assumptions. The mine has been on standby maintenance since February 1985.</p>
+    <div class="two-column">
+        <div class="column-left">
+            <h3>Assets & Advantages</h3>
+            <p class="block-text">Free and clear title with no environmental liabilities (federal BLM claims). Existing mine infrastructure reduces development cost by USD 3-5 million. Validated metallurgical recovery of 87% (tested 1982). Historical production data from 1,300 tonnes shipped. Three distinct vein structures with known continuity. Experienced management team with 30+ years Nevada mining operations.</p>
+        </div>
+        <div class="column-right">
+            <h3>Capital Needs</h3>
+            <p class="block-text">Exploration funding USD 290K-400K (core drilling, geological studies, resource estimate). Development funding USD 15M+ (mine construction, infrastructure, equipment). No immediate production timeline (5-10 year horizon). Limited access to institutional capital markets for small mining companies. Traditional financing from banks unavailable for exploration phase (geological risk premium).</p>
+        </div>
+    </div>
+    <div class="info-box">
+        <div class="info-box-label">Problem Statement</div>
+        <div class="info-box-value">How to Finance Exploration Without Selling the Mine?</div>
+        <div class="info-box-text">Traditional mining finance offers only two paths: (1) Sell at 60-70% discount, or (2) Accept JV partner with 30-50% operational control. ARDEWA tokenization provides a third path: raise capital at fair value while retaining 100% operational control and participating in 30% equity + 6% management fees.</div>
+    </div>
+</section>
+
+<section class="light">
+    <div class="section-header">
+        <div class="section-label">01 / MINERAL BASE</div>
+        <h2>Reserve Definition & Valuation Basis</h2>
+    </div>
+    <p class="section-description">Three historical estimates exist for Sanger's mineral inventory. The 1983 Cook estimate (275,000 tonnes) is regarded as too optimistic, based on early exploration and assumptions about extensions never drilled. The 1985 Alderman estimate (192,000 tonnes) is considered conservative, with a lower grade (10.2 oz/T) inconsistent with actual sampling. The 1986 Inspiration Mines Letter (136,200 tonnes @ 14.0 oz/T) is selected as the basis because it reflects three years of development work, incorporates actual ore shipped to mill, and is based on five ore shoots physically delineated underground.</p>
+    <div class="two-column">
+        <div class="column-left">
+            <h3>Reserve Selection Rationale</h3>
+            <p class="block-text">The Inspiration 1986 estimate benefits from the longest data collection period (1983-1985), includes validation from actual tonnage shipped and processed (1,300 tonnes real production), incorporates one physically developed stope (proving underground accessibility), and uses a grade estimate (14.0 oz/T) consistent with sampling methodology and confirmed by mill records. This represents the most defensible reserve estimate available.</p>
+        </div>
+        <div class="column-right">
+            <div class="info-box">
+                <div class="info-box-label">Total Silver In-Situ</div>
+                <div class="info-box-value">1,906,800 oz</div>
+                <div class="info-box-text">136,200 tonnes @ 14.0 oz/T, based on Inspiration Mines Letter (Julio 1986). Metallurgical recovery 87% confirmed (bottle roll test, 1982).</div>
+            </div>
+            <div class="info-box">
+                <div class="info-box-label">Recoverable Silver</div>
+                <div class="info-box-value">1,658,916 oz</div>
+                <div class="info-box-text">After applying 87% recovery rate. This is the physical silver that can be extracted, processed, and sold at market.</div>
+            </div>
+        </div>
+    </div>
+    <h3 style="margin-top: 50px;">NAV Calculation Methodology</h3>
+    <p class="block-text">The conservative NAV of USD 40,911,472 at token issuance is derived as follows: First, calculate gross market value of recoverable silver at current prices: 1,658,916 ounces × USD 77/oz = USD 127,736,532. Second, subtract all operating costs (mining USD 35/T, processing USD 12/T = USD 47/T × 136,200 T = USD 6,401,400; commercialization USD 2/oz × 1,658,916 oz = USD 3,317,832; G&A and reclamation USD 1,500,000). Total operating costs: USD 11,219,232. This yields USD 116,517,300 in net operational cash flow. Third, subtract mine construction capex (USD 15 million), resulting in USD 101,517,300 as full theoretical value. Fourth, apply risk-adjusted multiplier of 0.65 (standard for small mining) to account for commodity volatility and uncertainty, resulting in USD 65,986,245 as 100% full value.</p>
+    <div class="info-box">
+        <div class="info-box-label">Conservative NAV at Issuance</div>
+        <div class="info-box-value">USD 40,911,472</div>
+        <div class="info-box-text">This represents 62% of USD 65,986,245 full value, applying discounts for geological uncertainty (40% for lack of core drilling), permitting risk (15%), operational risk (20%), and commodity price volatility (25%). Post-core drilling validation (Month 8), NAV increases to USD 57,276,061 (+40%), reflecting reduced geological uncertainty.</div>
+    </div>
+</section>
+
+<section>
+    <div class="section-header">
+        <div class="section-label">02 / TECHNICAL VERIFICATION</div>
+        <h2>Assetium Independent Four-Phase Program</h2>
+    </div>
+    <p class="section-description">Assetium executes a complete four-phase technical program to validate the mineral resource and publish an independent Mining Trust Score on the XRP Ledger blockchain. This verification establishes the NAV that determines token pricing. The program costs USD 290,000 total and takes 12 weeks, with core drilling as the longest-duration activity (6 weeks field work plus 6 weeks analysis). Assetium is the responsible party for NAV accuracy and maintains professional liability insurance.</p>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-label">PHASE A<br>Weeks 2-3</div>
+            <div class="timeline-content">
+                <h4>Satellite + Surface Geological</h4>
+                <p>Assetium processes satellite imagery (Sentinel-2, Planet Labs) to identify surface vein outcrops. Conducts surface sampling program (80-100 samples) with fire assay and trace element analysis. Produces preliminary geological report validating vein continuity. Cost: USD 50,000.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-label">PHASE B<br>Weeks 4-6</div>
+            <div class="timeline-content">
+                <h4>SAR + Subsurface Penetration</h4>
+                <p>Assetium acquires Radarsat-2 synthetic aperture radar imagery for subsurface vein geometry interpretation. Executes ground-penetrating radar (GPR) field survey to validate vein depth. Performs hyperspectral analysis to confirm mineralogy. Cost: USD 60,000.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-label">PHASE C<br>Weeks 3-5</div>
+            <div class="timeline-content">
+                <h4>LIDAR + Mine Infrastructure</h4>
+                <p>Assetium deploys terrestrial LIDAR (Leica precision 3D scanning) to map decline and underground galleries to centimeter accuracy. Generates orthophotography and digital elevation models. Assesses infrastructure condition and accessibility. Cost: USD 40,000.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-label">PHASE D<br>Weeks 7-12</div>
+            <div class="timeline-content">
+                <h4>Core Drilling + Resource Estimate</h4>
+                <p>Assetium executes 1,200-meter diamond core drilling with 4-5 boreholes targeting known ore zones. On-site geological supervision and core logging. Comprehensive assay analysis (fire assay, ICP-MS, petrography). Produces NI 43-101 style resource estimate, calculates Mining Trust Score (87/100 target), publishes NAV USD 57,276,061 on XRP Ledger. Cost: USD 140,000.</p>
+            </div>
+        </div>
+    </div>
+    <div class="info-box">
+        <div class="info-box-label">Total Assetium Investment</div>
+        <div class="info-box-value">USD 290,000</div>
+        <div class="info-box-text">50% paid upfront by Inspiration (Week 3, USD 145,000). 50% deducted from token proceeds at closing (T+1). Post-closure, Assetium charges 0.3% annual maintenance fee on NAV (USD 122,734 Year 1). All phases executed in parallel to minimize timeline.</div>
+    </div>
+</section>
+
+<section class="light">
+    <div class="section-header">
+        <div class="section-label">03 / TOKENIZATION MODEL</div>
+        <h2>One Token. Three Tranches.</h2>
+    </div>
+    <p class="section-description">Instead of issuing multiple different tokens for sequential funding rounds, ARDEWA uses a single ARVA.SANGER token with built-in capacity for future expansion. This simplifies regulation (one VARA license), governance (one smart contract), and liquidity (one secondary market). Each tranche raises capital at the updated NAV, compensating existing holders for any dilution through NAV appreciation. Token holders vote on each new mint, providing governance protection. All tranches participate in identical royalty distributions (70% to token holders).</p>
+
+    <div class="tranche-card">
+        <div class="tranche-header">
+            <div class="tranche-stat">
+                <div class="tranche-stat-label">Tranche 1</div>
+                <div class="tranche-stat-value">USD 40.91M</div>
+            </div>
+            <div class="tranche-stat">
+                <div class="tranche-stat-label">Timeline</div>
+                <div class="tranche-stat-value">Week 0-20</div>
+            </div>
+            <div class="tranche-stat">
+                <div class="tranche-stat-label">Token Price</div>
+                <div class="tranche-stat-value">USD 4.09</div>
+            </div>
+        </div>
+        <h3>Exploration Validation Phase</h3>
+        <div class="tranche-details">
+            <p><strong>Objective:</strong> Core drilling validates reserves, NAV increases from USD 40.91M to USD 57.28M (+40%).</p>
+            <p><strong>Token Details:</strong> Issue 10,000,000 ARVA.SANGER tokens @ USD 4.09/token. Gross capital USD 40,911,472. Net to Inspiration after deductions: USD 35,000,000 cash + USD 12,273,442 tokens.</p>
+            <p><strong>Capital Use:</strong> Assetium verification (Phase A-D) USD 290K, core drilling supervision USD 100K, laboratory analysis USD 20K, geological modeling USD 40K, legal and regulatory USD 75K, issuer fees USD 85K, working capital USD 34,000,000.</p>
+            <p><strong>Milestone Trigger for Tranche 2:</strong> Month 8 core drilling complete, NAV validated at USD 57,276,061, Mining Trust Score 87/100 published on XRP Ledger.</p>
+        </div>
+    </div>
+
+    <div class="tranche-card">
+        <div class="tranche-header">
+            <div class="tranche-stat">
+                <div class="tranche-stat-label">Tranche 2</div>
+                <div class="tranche-stat-value">USD 41.46M</div>
+            </div>
+            <div class="tranche-stat">
+                <div class="tranche-stat-label">Timeline</div>
+                <div class="tranche-stat-value">Month 8-14</div>
+            </div>
+            <div class="tranche-stat">
+                <div class="tranche-stat-label">Token Price</div>
+                <div class="tranche-stat-value">USD 5.73</div>
+            </div>
+        </div>
+        <h3>Bankability & Engineering Phase</h3>
+        <div class="tranche-details">
+            <p><strong>Objective:</strong> NI 43-101 resource estimate + Preliminary Economic Assessment achieve bankability. Enable senior debt or major mining JV partnership.</p>
+            <p><strong>Capital Structure (Hybrid):</strong> New token issuance 2,000,000 tokens @ USD 5.73 = USD 11,460,000. Senior bank debt USD 30,000,000 (70% LTV on future token royalty cash flows, 8% interest, 3-year payback). Total Tranche 2: USD 41,460,000.</p>
+            <p><strong>Token Impact:</strong> 2,000,000 new tokens minted (requires token holder vote). Total outstanding increases to 12,000,000. Dilution offset by NAV appreciation from engineering studies (USD 900K value add). NAV per token remains approximately USD 4.77.</p>
+            <p><strong>Capital Allocation:</strong> NI 43-101 USD 150K, PEA USD 200K, Feasibility engineering USD 800-1,200K, environmental baseline USD 400K, working capital USD 38,910,000.</p>
+            <p><strong>Milestone Trigger for Tranche 3:</strong> Feasibility Study complete, BLM Plan of Operations drafted, Mining Trust Score 90/100, NAV USD 74,500,000.</p>
+        </div>
+    </div>
+
+    <div class="tranche-card">
+        <div class="tranche-header">
+            <div class="tranche-stat">
+                <div class="tranche-stat-label">Tranche 3</div>
+                <div class="tranche-stat-value">USD 77.25M</div>
+            </div>
+            <div class="tranche-stat">
+                <div class="tranche-stat-label">Timeline</div>
+                <div class="tranche-stat-value">Year 2-3</div>
+            </div>
+            <div class="tranche-stat">
+                <div class="tranche-stat-label">Token Price</div>
+                <div class="tranche-stat-value">USD 7.45</div>
+            </div>
+        </div>
+        <h3>Construction Capital OR Strategic JV</h3>
+        <div class="tranche-details">
+            <p><strong>Objective:</strong> Finance mine construction OR attract major mining partner for strategic development partnership.</p>
+            <p><strong>PATH A - Full Financing:</strong> Additional token mint 5,000,000 @ USD 7.45 = USD 37,250,000. Construction debt USD 40,000,000 (2nd lien). Total: USD 77,250,000. Inspiration debt service ~USD 2,500,000/year from mining cash flow.</p>
+            <p><strong>PATH B - JV Partnership:</strong> Major mining company (Pan American Silver, Coeur Mining, etc.) provides USD 60-80M equity capital. In exchange, takes 30-40% operating interest. Inspiration retains 60-70% equity + operational control. Token holders participate in 70% of Inspiration's net profits. Result: faster to production, lower debt burden.</p>
+            <p><strong>Token Impact (PATH A):</strong> Total outstanding increases to 17,000,000. Dilution offset by NAV appreciation. Engineering + market data adds USD 6-8M value. NAV per token remains stable or appreciates to USD 7.45.</p>
+            <p><strong>Capital Allocation:</strong> Mine construction USD 40M, pre-production working capital USD 10M.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="section-header">
+        <div class="section-label">04 / TOKEN MECHANICS</div>
+        <h2>How the Single Token Expands</h2>
+    </div>
+    <p class="section-description">The ARVA.SANGER token is designed with expansion capacity built into the smart contract from Day 1. The initial supply of 10,000,000 tokens can expand to a maximum of 20,000,000 tokens (2x cap) through future mints. Each new mint requires approval from token holders voting (simple majority, >50%). New tokens are issued at the updated NAV determined quarterly by the Assetium Oracle and published immutably on the XRP Ledger. This mechanism allows Inspiration and token holders to advance together without requiring separate VARA licenses or new smart contracts for each funding round.</p>
+    <div class="two-column">
+        <div class="column-left">
+            <h3>Token Holder Protection</h3>
+            <p class="block-text">When new tokens are minted, existing holders experience ownership dilution. However, this is mathematically offset by NAV appreciation resulting from the capital raised. In Tranche 1 → Tranche 2, holders are diluted by ~20% in ownership percentage, but NAV per token increases by ~15% net (40% NAV appreciation minus 20% dilution), resulting in a positive net gain despite ownership reduction.</p>
+        </div>
+        <div class="column-right">
+            <h3>Voting & Governance</h3>
+            <p class="block-text">Token holders vote annually on major decisions: sale of the mine, liquidation, change of Property Manager, or approval of new token mints. Voting is conducted on-chain via smart contract (immutable record). No additional governance infrastructure required. One token = one vote. Decisions are binding and automatically enforced by the smart contract.</p>
+        </div>
+    </div>
+    <div class="info-box">
+        <div class="info-box-label">Example: Tranche 1 Holder Math</div>
+        <div class="info-box-value">Initial 1,000 Tokens = USD 4,090 Investment</div>
+        <div class="info-box-text"><strong>Post-Tranche 1 (Month 8):</strong> NAV USD 57,276,061, token price USD 5.73, holder value USD 5,730 (+40% paper gain). <strong>Post-Tranche 2 (Month 14):</strong> New tokens minted, total supply 12,000,000 (17% dilution), but NAV rises to USD 57,276,061 + engineering value add. NAV per token USD 5.73-6.00. Holder value USD 5,730-6,000 (still positive vs original investment).</div>
+    </div>
+</section>
+
+<section class="light">
+    <div class="section-header">
+        <div class="section-label">05 / FINANCIAL OUTCOMES</div>
+        <h2>Capital to Inspiration Across Three Tranches</h2>
+    </div>
+    <table class="comparison-table">
+        <thead>
+            <tr>
+                <th>Metric</th>
+                <th>Tranche 1</th>
+                <th>Tranche 2</th>
+                <th>Tranche 3</th>
+                <th>Total 3-Year</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Capital Raised</strong></td>
+                <td>USD 40,911,472</td>
+                <td>USD 41,460,000</td>
+                <td>USD 77,250,000</td>
+                <td>USD 159,621,472</td>
+            </tr>
+            <tr>
+                <td><strong>To Inspiration (Cash)</strong></td>
+                <td>USD 35,000,000</td>
+                <td>USD 30,000,000*</td>
+                <td>USD 50,000,000*</td>
+                <td>USD 115,000,000</td>
+            </tr>
+            <tr>
+                <td><strong>To Inspiration (Tokens)</strong></td>
+                <td>USD 12,273,442</td>
+                <td>—</td>
+                <td>—</td>
+                <td>USD 12,273,442</td>
+            </tr>
+            <tr>
+                <td><strong>NAV</strong></td>
+                <td>USD 40,911,472</td>
+                <td>USD 57,276,061</td>
+                <td>USD 74,500,000</td>
+                <td>—</td>
+            </tr>
+            <tr>
+                <td><strong>NAV Appreciation</strong></td>
+                <td>—</td>
+                <td>+40%</td>
+                <td>+30%</td>
+                <td>+82%</td>
+            </tr>
+        </tbody>
+    </table>
+    <p class="footnote">*Tranche 2 & 3 cash includes senior debt (non-dilutive borrowing) plus token proceeds. Senior debt repaid from mining cash flow post-production (not dilutive to ownership).</p>
+    <h3 style="margin-top: 50px;">Production Phase (Year 4+): Ongoing Revenue</h3>
+    <p class="block-text">Once the mine enters production (Year 4), it generates approximately USD 7,700,000 in gross annual revenue (100,000 oz Ag/year @ USD 77/oz). After operating costs, the mine generates approximately USD 5,000,000 in net annual royalty cash flows. Token holders receive 70% (USD 3,500,000/year), distributed quarterly. Inspiration receives 30% (USD 1,500,000/year) plus 6% management fee. Cash flow continues for 5-8 years until reserves depleted.</p>
+</section>
+
+<section>
+    <div class="section-header">
+        <div class="section-label">06 / RISK FRAMEWORK</div>
+        <h2>Key Risks & Mitigation Strategies</h2>
+    </div>
+    <div class="risk-grid">
+        <div class="risk-item">
+            <div class="risk-title">Geological Risk</div>
+            <div class="risk-description">Core drilling in Tranche 1 validates mineral tonnage and grade. If variance > 20%, NAV is adjusted downward. Token holders see transparent updates via Assetium Oracle on XRP Ledger. Mitigation: Drilling is comprehensive (1,200m across 4-5 locations targeting known ore shoots).</div>
+        </div>
+        <div class="risk-item">
+            <div class="risk-title">Permitting Risk</div>
+            <div class="risk-description">BLM Plan of Operations approval timeline is uncertain (typically 12-24 months). Tranche 3 construction capital is only deployed post-FS, allowing adequate time for permitting. If delayed, construction capex may be raised via additional debt or JV dilution.</div>
+        </div>
+        <div class="risk-item">
+            <div class="risk-title">Commodity Price Risk</div>
+            <div class="risk-description">Silver price volatility affects NAV and profitability. Conservative assumption (USD 77/oz) is well below 10-year average. If silver drops to USD 60/oz, NAV drops ~22%. If rises to USD 95/oz, NAV rises ~23%. Token price adjusts quarterly based on Oracle.</div>
+        </div>
+        <div class="risk-item">
+            <div class="risk-title">Execution Risk</div>
+            <div class="risk-description">Mining is operationally complex. Inspiration's experienced management mitigates this. Tranche 3 option for JV partnership allows major mining company to assume operational execution. Either path reduces risk vs exploration-stage uncertainty.</div>
+        </div>
+    </div>
+</section>
+
+<section class="light">
+    <div class="section-header">
+        <div class="section-label">07 / ALTERNATIVE ANALYSIS</div>
+        <h2>ARDEWA vs. Traditional Finance</h2>
+    </div>
+    <table class="comparison-table">
+        <thead>
+            <tr>
+                <th>Dimension</th>
+                <th>Traditional Sale</th>
+                <th>JV Partnership</th>
+                <th>ARDEWA Token</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Time to Capital</strong></td>
+                <td>2-3 months</td>
+                <td>6-12 months</td>
+                <td>16-20 weeks</td>
+            </tr>
+            <tr>
+                <td><strong>Day 1 Capital</strong></td>
+                <td>USD 1.8-2.4M</td>
+                <td>USD 500K upfront</td>
+                <td>USD 40,911,472</td>
+            </tr>
+            <tr>
+                <td><strong>Premium/Discount</strong></td>
+                <td>-60 to -70%</td>
+                <td>-40 to -50%</td>
+                <td>+40 to +87%</td>
+            </tr>
+            <tr>
+                <td><strong>Retained Equity</strong></td>
+                <td>0%</td>
+                <td>30-50%</td>
+                <td>30%</td>
+            </tr>
+            <tr>
+                <td><strong>Operational Control</strong></td>
+                <td>0%</td>
+                <td>50-70% (shared)</td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td><strong>5-Year Value</strong></td>
+                <td>USD 2-3M</td>
+                <td>USD 15-20M</td>
+                <td>USD 50-60M</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="info-box">
+        <div class="info-box-label">Winner: ARDEWA Token</div>
+        <div class="info-box-value">20-25x Value vs. Traditional Sale</div>
+        <div class="info-box-text">Day 1 capital is 1,600% higher (USD 40.9M vs USD 1.8-2.4M). Inspiration retains 30% equity + 100% operational control. Over 5 years, Inspiration receives approximately USD 50-60M in total value (capital + production participation + management fees) versus USD 2-3M from a traditional sale.</div>
+    </div>
+</section>
+
+<section>
+    <div class="section-header">
+        <div class="section-label">08 / EXECUTION TIMELINE</div>
+        <h2>Path to First Token Issuance</h2>
+    </div>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-label">Week 0</div>
+            <div class="timeline-content">
+                <h4>Initiation</h4>
+                <p>Board approval, service providers engaged, ARDEWA onboarding fee USD 5,000 wired. Documentary package assembled (BLM certificates, geological reports, corporate structure, preliminary valuation).</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-label">Week 1-2</div>
+            <div class="timeline-content">
+                <h4>ARDEWA Eligibility & Phase A</h4>
+                <p>ARDEWA eligibility review completed (assume GREEN). Assetium Phase A launched (satellite processing, surface sampling). Nevada attorney begins LLC incorporation, title opinion, encumbrance search.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-label">Week 2-3</div>
+            <div class="timeline-content">
+                <h4>CRITICAL GATE: CA CIB Pre-Approval</h4>
+                <p>Assetium submits pre-report to Credit Agricole CIB. CA CIB decision: YES (assume positive). Inspiration wires USD 145K to Assetium (Phase D), USD 10K to Al Tamimi, USD 25K to Nevada correspondent.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-label">Week 3-8</div>
+            <div class="timeline-content">
+                <h4>Parallel Execution</h4>
+                <p>LIDAR Terrestre, GPR survey, satellite processing continue (Phases B+C). Nevada LLC incorporation finalized. DIFC PC preparation begins. Core drilling program readied for launch Week 7.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-label">Week 7-12</div>
+            <div class="timeline-content">
+                <h4>Core Drilling Phase D</h4>
+                <p>1,200m core drilling executed (6 weeks field, 6 weeks analysis). Assay results arrive Week 8-10. Petrography analysis Week 9-11. 3D model construction Week 10-11. Mining Trust Score calculated Week 12, NAV published on XRP Ledger Week 12 (USD 57,276,061, +40%).</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-label">Week 12-16</div>
+            <div class="timeline-content">
+                <h4>Legal & Regulatory</h4>
+                <p>DIFC PC incorporation finalized. Nevada LLC final setup. Whitepaper preparation. Smart contract development + audit. VARA submission Week 15.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-label">Week 16-20</div>
+            <div class="timeline-content">
+                <h4>VARA Approval + Issuance</h4>
+                <p>VARA approval (assume Week 19). Smart contract deployment. Token minting + distribution. T+0: Investor subscriptions. T+1: Settlement + wire to Inspiration, tokens distributed to investors.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <h2 class="cta-title">Ready to Proceed?</h2>
+    <p class="cta-text">Execution begins immediately upon board approval. Week 0 deliverables include ARDEWA onboarding payment (USD 5,000), engagement of service providers, and preparation of documentary package. Week 2-3 represents the critical CA CIB pre-approval gate. Assuming positive credit decision, token issuance timeline is Week 20. Total capital to Inspiration Resources: USD 40,911,472 (Tranche 1).</p>
+    <a href="mailto:contact@ardewa.com" class="button">INITIATE PROCESS</a>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>ARDEWA</h4>
+            <p>Basket Model Series<br>Institutional Asset Tokenization<br>Approved Structures</p>
+        </div>
+        <div class="footer-section">
+            <h4>Key Partners</h4>
+            <p>Assetium (Mining Verification)<br>Al Tamimi & Company (DIFC Legal)<br>Credit Agricole CIB (Distribution)</p>
+        </div>
+        <div class="footer-section">
+            <h4>Prepared For</h4>
+            <p>Víctor Palacios<br>Inspiration Resources Corporation<br>Sanger Silver Mine<br>Esmeralda County, Nevada USA</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>CONFIDENTIAL | This proposal is intended solely for the addressee and contains proprietary information. Unauthorized distribution is prohibited. © 2026 ARDEWA. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>
